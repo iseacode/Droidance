@@ -1,0 +1,55 @@
+{
+  "verified_on": "2026-12-01",
+  "note": "Data-driven native protocol capabilities. Models not matched here remain on standard screen_act and generateContent/chat paths without sending unsupported tool or thinking fields.",
+  "openai_computer_use": [
+    {
+      "hosts": [
+        "api.openai.com"
+      ],
+      "ids": [
+        "computer-use-preview",
+        "gpt-5.4",
+        "gpt-5.5",
+        "gpt-5.6-luna",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra"
+      ]
+    }
+  ],
+  "gemini_interactions": [
+    {
+      "prefixes": [
+        "gemini-3.",
+        "gemini-4-"
+      ]
+    }
+  ],
+  "gemini_computer_use": [
+    {
+      "prefixes": [
+        "gemini-3.5-flash",
+        "gemini-3.6-flash",
+        "gemini-3.7-flash",
+        "gemini-3.8-flash",
+        "gemini-4-"
+      ]
+    }
+  ],
+  "gemini_thinking_level": [
+    {
+      "prefixes": [
+        "gemini-3.",
+        "gemini-4-"
+      ]
+    }
+  ],
+  "gemini_thinking_budget": [
+    {
+      "prefixes": [
+        "gemini-2.5-"
+      ]
+    }
+  ]
+}

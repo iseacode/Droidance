@@ -341,12 +341,9 @@ internal suspend fun TaskTurnSession.runModelRound(repairPurpose: RepairPurpose)
         hasImage = pendingScreenshot != null || recentHistoricalRead || userSuppliedImages
     )
     reasoningControl.fixedEffort = streamRequestPlan.reasoningPreference
-    // A Responses transport alone does not certify the model's built-in computer tool.
-    // Keep the logical screen_act function as the canonical action contract until a
-    // provider capability explicitly confirms computer-call support; otherwise some
-    // endpoints return computer-style {action: ...} objects that fail the screen_act
-    // schema before any device action can run.
-    val screenActionBatchEnabled = false
+    // Only enable native computer tools when the active provider/model explicitly confirms
+    // support in the capability catalog; unknown or older models remain on screen_act.
+    val screenActionBatchEnabled = llmRouter.supportsNativeComputerTool()
     val canAttachScreenshot = streamRequestPlan.imageIncluded && pendingScreenshot != null
     val runtimeReadableObservation = pendingObservation?.readableText
     val textObservationForRound = PageObservationComposer.composeForModel(

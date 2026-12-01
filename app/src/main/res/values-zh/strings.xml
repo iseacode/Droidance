@@ -392,6 +392,7 @@
     <string name="provider_name_placeholder">例如：主力模型</string>
     <string name="provider_api_address">API 地址</string>
     <string name="provider_address_api">%1$s API</string>
+    <string name="provider_address_native_api">原生 API</string>
     <string name="provider_address_coding_plan">Coding Plan</string>
     <string name="provider_address_agent_plan">Agent Plan</string>
     <string name="provider_address_token_plan">Token Plan</string>
@@ -400,6 +401,8 @@
     <string name="provider_protocol">API 协议</string>
     <string name="provider_protocol_chat_completions">Chat Completions</string>
     <string name="provider_protocol_responses">Responses</string>
+    <string name="provider_protocol_gemini_native">Gemini 原生</string>
+    <string name="provider_protocol_anthropic_messages">Anthropic Messages</string>
     <string name="provider_protocol_required">请选择 API 协议</string>
     <string name="provider_model">模型 ID</string>
     <string name="provider_reasoning">推理强度</string>
