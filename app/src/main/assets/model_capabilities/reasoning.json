@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-10-08",
+  "verified_on": "2026-12-01",
   "gateways": [
     {
       "hosts": [
@@ -27,9 +27,127 @@
       ],
       "source": "https://docs.volcengine.com/docs/ark/responses-api-deep-thinking",
       "note": "Seed deep-thinking models accept reasoning effort; a rejection falls back to the model default."
+    },
+    {
+      "hosts": [
+        "generativelanguage.googleapis.com"
+      ],
+      "parameter": "REASONING_EFFORT",
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "source": "https://ai.google.dev/gemini-api/docs/thinking",
+      "note": "Gemini endpoints map effort to thinking_level/thinking_budget; model profiles override exact floors."
+    },
+    {
+      "hosts": [
+        "api.anthropic.com"
+      ],
+      "parameter": "REASONING_EFFORT",
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "source": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking",
+      "note": "Anthropic Messages maps none to disabled thinking and low/medium/high to thinking budgets."
     }
   ],
   "models": [
+    {
+      "ids": [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash-preview-05-20",
+        "gemini-2.5-flash-preview-04-17",
+        "google/gemini-2.5-flash",
+        "google/gemini-2.5-flash-lite"
+      ],
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/thinking"
+      ]
+    },
+    {
+      "ids": [
+        "gemini-2.5-pro",
+        "google/gemini-2.5-pro"
+      ],
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/thinking"
+      ]
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+        "google/gemini-2.0-flash",
+        "google/gemini-2.0-flash-lite"
+      ],
+      "efforts": [],
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models"
+      ]
+    },
+    {
+      "prefixes": [
+        "gemini-3.",
+        "gemini-4-",
+        "google/gemini-3.",
+        "google/gemini-4-"
+      ],
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/thinking"
+      ]
+    },
+    {
+      "prefixes": [
+        "claude-3-7-",
+        "claude-3.7-",
+        "claude-sonnet-4",
+        "claude-opus-4",
+        "claude-haiku-4",
+        "claude-sonnet-5",
+        "claude-opus-5",
+        "claude-haiku-5",
+        "anthropic/claude-3.7-",
+        "anthropic/claude-sonnet-4",
+        "anthropic/claude-opus-4",
+        "anthropic/claude-haiku-4",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-haiku-5"
+      ],
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "sources": [
+        "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking"
+      ]
+    },
     {
       "ids": [
         "gpt-5",
@@ -102,9 +220,13 @@
     {
       "ids": [
         "gpt-6-astra",
+        "gpt-6-luna",
         "gpt-6.1-sol",
+        "gpt-6.1-terra",
         "openai/gpt-6-astra",
-        "openai/gpt-6.1-sol"
+        "openai/gpt-6-luna",
+        "openai/gpt-6.1-sol",
+        "openai/gpt-6.1-terra"
       ],
       "efforts": [
         "low",

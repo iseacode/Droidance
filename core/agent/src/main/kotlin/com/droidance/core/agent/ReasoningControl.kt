@@ -25,6 +25,24 @@ data class ReasoningControlPolicy(
         require(minimumDecisionsBetweenChanges >= 1)
         require(focusedRoundMinimumEffort == null || focusedRoundMinimumEffort in adaptiveEfforts)
     }
+
+    /** Restrict adaptive levels to those explicitly accepted by the active model. */
+    fun effectiveFor(supported: Set<ReasoningEffort>): ReasoningControlPolicy {
+        if (supported.isEmpty()) return this
+        val filtered = adaptiveEfforts.filter { it in supported }
+        if (filtered.isEmpty()) return this
+        val effectiveInitial = if (initialEffort in filtered) initialEffort
+        else filtered.minBy { kotlin.math.abs(it.ordinal - initialEffort.ordinal) }
+        val effectiveFocused = focusedRoundMinimumEffort?.let { floor ->
+            if (floor in filtered) floor
+            else filtered.firstOrNull { it.ordinal >= floor.ordinal } ?: filtered.last()
+        }
+        return copy(
+            initialEffort = effectiveInitial,
+            adaptiveEfforts = filtered,
+            focusedRoundMinimumEffort = effectiveFocused
+        )
+    }
 }
 
 object ReasoningEffortProtocol {

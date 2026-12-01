@@ -374,28 +374,30 @@ internal suspend fun TaskTurnSession.runModelRound(repairPurpose: RepairPurpose)
                     "rotation_degrees=${observation.rotationDegrees}; " +
                     "sequence=${observation.sequence}"
             }
+    val decisionFrameBytes = pendingScreenshot
+        ?.takeIf { canAttachScreenshot }
+        ?.let(::decodeModelFrame)
+    val decisionFrameSha256 = pendingScreenshot?.takeIf { canAttachScreenshot }?.let {
+        pendingObservation?.nativeFrameSha256 ?: (pendingObservation?.nativeImagePng ?: decisionFrameBytes)?.let { bytes ->
+            java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+                .joinToString("") { "%02x".format(it) }
+        }
+    }
     val decisionFrameObservation = evidenceRecorder.recordDecisionFrame(
         taskGoal = taskGoal,
         rawText = decisionFrameText,
         screenshotRef = detailId,
         observationId = pendingObservation?.observationId.takeIf { canAttachScreenshot },
-        frameHash = pendingScreenshot?.takeIf { canAttachScreenshot }?.let { encoded ->
-            pendingObservation?.nativeFrameSha256 ?: run {
-                val original = pendingObservation?.nativeImagePng ?: checkNotNull(decodeModelFrame(encoded))
-                java.security.MessageDigest.getInstance("SHA-256").digest(original)
-                    .joinToString("") { "%02x".format(it) }
-            }
-        },
+        frameHash = decisionFrameSha256,
         executionScope = pendingObservation?.let { "${it.executionId}:${it.backendSessionId}:${it.displayId}" }
     )
     terminalObservationRefVisibleToModel = decisionFrameObservation?.id
     pendingObservation?.let { observation ->
-        val fingerprint = observation.nativeVisualFingerprint ?: pendingScreenshot?.let { encoded ->
-            runCatching {
-                toolExecutor.screenVisualFingerprint(java.util.Base64.getMimeDecoder().decode(encoded))
-            }.getOrNull()
+        val decodedFallback by lazy { decisionFrameBytes ?: pendingScreenshot?.let(::decodeModelFrame) }
+        val fingerprint = observation.nativeVisualFingerprint ?: decodedFallback?.let { bytes ->
+            runCatching { toolExecutor.screenVisualFingerprint(bytes) }.getOrNull()
         }
-        val changeSignature = (observation.nativeImagePng ?: pendingScreenshot?.let(::decodeModelFrame))?.let { bytes ->
+        val changeSignature = (observation.nativeImagePng ?: decodedFallback)?.let { bytes ->
             runCatching { toolExecutor.screenChangeSignature(bytes) }.getOrNull()
         }
         observationRecovery.observe(
@@ -403,11 +405,9 @@ internal suspend fun TaskTurnSession.runModelRound(repairPurpose: RepairPurpose)
             scope = "${observation.rotationDegrees}:${observation.frameOrigin}:${observation.frameSize}:${observation.frameScale}",
             observationId = decisionFrameObservation?.id ?: observation.observationId,
             fingerprint = fingerprint,
-            frameHash = observation.nativeFrameSha256 ?: pendingScreenshot?.let { encoded ->
-                decodeModelFrame(encoded)?.let { bytes ->
-                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
-                        .joinToString("") { "%02x".format(it) }
-                }
+            frameHash = decisionFrameSha256 ?: observation.nativeFrameSha256 ?: decodedFallback?.let { bytes ->
+                java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+                    .joinToString("") { "%02x".format(it) }
             },
             changeSignature = changeSignature
         )
@@ -416,9 +416,6 @@ internal suspend fun TaskTurnSession.runModelRound(repairPurpose: RepairPurpose)
     // Its first model request must not leave a reference to be backfilled into an
     // already dispatched tool receipt on the following round.
     val currentEvidenceStartedNs = System.nanoTime()
-    val decisionFrameBytes = pendingScreenshot
-        ?.takeIf { canAttachScreenshot }
-        ?.let(::decodeModelFrame)
     decisionFrameObservation?.let { observation ->
         persistPendingPostActionEvidence(
             observationId = observation.id,
@@ -981,9 +978,10 @@ internal suspend fun TaskTurnSession.runModelRound(repairPurpose: RepairPurpose)
         "current_observation_age_ms" to pendingObservation?.let {
             (runtimeInfo.elapsedRealtimeMs() - it.capturedAtElapsedMs).toString()
         }.orEmpty(),
-        "native_source_sha256" to pendingObservation?.nativeImagePng?.let { bytes ->
-            java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
-        }.orEmpty(),
+        "native_source_sha256" to (pendingObservation?.nativeFrameSha256
+            ?: pendingObservation?.nativeImagePng?.let { bytes ->
+                java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+            }).orEmpty(),
         "current_image_sha256" to pendingScreenshot?.let { encoded ->
             imageDigestCache.sha256(encoded)
         }.orEmpty(),
