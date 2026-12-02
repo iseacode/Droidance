@@ -8,6 +8,10 @@ Record a notable change in `Unreleased` within the same pull request that implem
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep running tasks alive when Android rejects a framework content observer in the background device process.
+
 ## [0.4.0] - 2026-12-02
 
 - Connect through an existing local ADB port using automatic discovery or manual port entry.
