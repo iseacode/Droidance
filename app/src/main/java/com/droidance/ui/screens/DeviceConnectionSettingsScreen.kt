@@ -3,10 +3,9 @@
 
 package com.droidance.ui.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -15,7 +14,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -29,7 +27,9 @@ import com.droidance.R
 import com.droidance.core.device.agent.device.DeviceConnectionMethod
 import com.droidance.ui.theme.AppShapes
 import com.droidance.ui.viewmodel.DeviceConnectionSettingsViewModel
+import com.droidance.ui.connection.ConnectionChoiceCard
 import com.droidance.ui.connection.connectionMethodLabel
+import com.droidance.ui.icons.DroidanceIcons
 
 @Composable
 fun DeviceConnectionSettingsScreen(
@@ -104,19 +104,27 @@ fun DeviceConnectionSettingsScreen(
                 )
             }
             SettingsSectionHeader(stringResource(R.string.connection_method_title))
-            SettingsCardGroup {
-                DeviceConnectionMethod.entries.forEachIndexed { index, method ->
-                    if (index > 0) SettingsInsetDivider(startIndent = 52.dp)
-                    ConnectionMethodRow(
+            Column(Modifier.padding(horizontal = 16.dp).selectableGroup(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DeviceConnectionMethod.entries.forEach { method ->
+                    ConnectionChoiceCard(
                         title = stringResource(connectionMethodLabel(method)),
                         description = stringResource(when (method) {
                             DeviceConnectionMethod.WIRELESS -> R.string.connection_method_wireless_desc
                             DeviceConnectionMethod.NETWORK -> R.string.connection_method_network_desc
-                            DeviceConnectionMethod.ROOT -> R.string.connection_method_root_desc
                             DeviceConnectionMethod.SHIZUKU -> R.string.connection_method_shizuku_desc
+                            DeviceConnectionMethod.ROOT -> R.string.connection_method_root_desc
                         }),
+                        icon = when (method) {
+                            DeviceConnectionMethod.WIRELESS -> DroidanceIcons.Wifi
+                            DeviceConnectionMethod.NETWORK -> DroidanceIcons.Network
+                            DeviceConnectionMethod.SHIZUKU -> DroidanceIcons.Smartphone
+                            DeviceConnectionMethod.ROOT -> DroidanceIcons.Shield
+                        },
                         selected = state.selected == method,
-                        active = state.active == method && state.connected,
+                        activeLabel = if (state.active == method && state.connected) {
+                            stringResource(R.string.connection_method_in_use)
+                        } else null,
                         enabled = canEdit,
                         onClick = { viewModel.select(method) }
                     )
@@ -194,23 +202,5 @@ private fun ShizukuStatusRow(label: Int, value: Int) {
         Text(stringResource(label), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
         Text(stringResource(value), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-@Composable
-private fun ConnectionMethodRow(title: String, description: String, selected: Boolean, active: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp).heightIn(min = 56.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        RadioButton(selected = selected, onClick = null, enabled = enabled)
-        Spacer(Modifier.width(8.dp))
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-            Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        if (active) Text(stringResource(R.string.connection_method_in_use), style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary)
     }
 }

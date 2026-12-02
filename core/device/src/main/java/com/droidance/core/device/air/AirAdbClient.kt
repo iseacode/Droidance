@@ -13,7 +13,7 @@ import java.net.SocketTimeoutException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicInteger
-import javax.net.ssl.SSLHandshakeException
+import javax.net.ssl.SSLException
 import javax.net.ssl.SSLSocket
 
 class AirAdbClient(
@@ -21,7 +21,8 @@ class AirAdbClient(
     private val port: Int,
     private val adbKey: AirAdbKey,
     private val allowUserAuthorization: Boolean = false,
-    private val classicOnly: Boolean = false
+    private val classicOnly: Boolean = false,
+    private val requireTls: Boolean = false
 ) : Closeable {
     private val socket = Socket()
     private var tlsSocket: SSLSocket? = null
@@ -51,6 +52,7 @@ class AirAdbClient(
 
         writeMessage(A_CNXN, A_VERSION, A_MAXDATA, "host::".adbPayload())
         var message = readMessage()
+        check(!requireTls || message.command == A_STLS) { "Expected a Wireless debugging TLS port" }
         when (message.command) {
             A_STLS -> {
                 check(!classicOnly) { "Expected a classic ADB listener" }
@@ -61,7 +63,10 @@ class AirAdbClient(
                 sslSocket.soTimeout = READ_TIMEOUT_MS
                 try {
                     sslSocket.startHandshake()
-                } catch (error: SSLHandshakeException) {
+                    inputStream = DataInputStream(sslSocket.inputStream)
+                    outputStream = DataOutputStream(sslSocket.outputStream)
+                    message = readMessage()
+                } catch (error: SSLException) {
                     if (AirAdbConnectionFailurePolicy.isExplicitTlsAuthorizationRejection(error)) {
                         throw AirAdbAuthorizationException(
                             "Wireless debugging rejected the paired ADB certificate",
@@ -70,9 +75,6 @@ class AirAdbClient(
                     }
                     throw error
                 }
-                inputStream = DataInputStream(sslSocket.inputStream)
-                outputStream = DataOutputStream(sslSocket.outputStream)
-                message = readMessage()
             }
             A_AUTH -> {
                 message = authenticate(message)

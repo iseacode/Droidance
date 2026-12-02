@@ -28,7 +28,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 @Singleton
 class NetworkAdb @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val selection: RootConnectionManager
+    private val selection: RootConnectionManager,
+    private val nsdResolver: AirNsdResolver
 ) {
     sealed interface Result {
         data object Ready : Result
@@ -177,8 +178,8 @@ class NetworkAdb @Inject constructor(
     private suspend fun discoverPort(): Int? = coroutineScope {
         val found = CompletableDeferred<Int>()
         val discovery = AirMdnsDiscovery(context, this, "_adb._tcp",
-            onResolved = { _, port -> validPort(port)?.let { found.complete(it) } },
-            localAnnouncementsOnly = true)
+            onResolved = { endpoints -> found.complete(endpoints.first().port) },
+            loopbackOnly = true, resolver = nsdResolver)
         try {
             discovery.start()
             withTimeoutOrNull(2_500L) { found.await() }

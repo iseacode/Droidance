@@ -10,6 +10,7 @@ Record a notable change in `Unreleased` within the same pull request that implem
 
 ### Added
 
+- Enter wireless debugging codes in a split screen or floating window, or through a Quick Settings tile.
 - Connect through an existing local ADB port using Network debugging, with automatic discovery and manual port entry.
 
 ## [0.3.2] - 2026-11-24

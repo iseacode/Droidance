@@ -80,6 +80,8 @@ No XML hierarchy dumps and no accessibility service. Custom-drawn controls and W
 | **2** | Under **Connect device**, choose Wireless debugging, Network debugging, Shizuku, or Root. Wireless debugging pairs on the phone. Network debugging can find an existing local ADB port or use a port you enter, with Android authorization when required. |
 | **3** | Add a provider endpoint, API key and model, then describe your task |
 
+If the notification is unavailable while the pairing dialog is open, select **Other pairing methods**. Enter the code beside Android Settings in split screen or a floating window, or open the keypad from the **Droidance Pairing** Quick Settings tile.
+
 That's it. Tasks run in the background, and the runtime island at the top of the screen lets you check progress, pause or take control.
 
 > [!NOTE]
