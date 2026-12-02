@@ -118,6 +118,22 @@
     <string name="connection_method_title">连接方式</string>
     <string name="connection_method_wireless">无线调试</string>
     <string name="connection_method_wireless_desc">使用无线调试配对</string>
+    <string name="connection_method_network">网络调试</string>
+    <string name="connection_method_network_desc">使用本机已经开启的 ADB 端口</string>
+    <string name="connection_network_port">ADB 端口</string>
+    <string name="connection_network_automatic">自动查找</string>
+    <string name="connection_network_saved_port">上次连接的端口：%1$d</string>
+    <string name="connection_network_find">查找并连接</string>
+    <string name="connection_network_connect">连接</string>
+    <string name="connection_network_authorize">授权 ADB</string>
+    <string name="connection_network_authorization_required">端口 %1$d 需要授权。点按「授权 ADB」，然后在系统弹窗中允许。</string>
+    <string name="connection_network_invalid_port">请输入 1 到 65535 之间的端口号。</string>
+    <string name="connection_network_unavailable_title">网络调试已断开</string>
+    <string name="connection_network_unavailable">请确认本机已开启 ADB 端口，再自动查找或手动输入端口号。</string>
+    <string name="connection_network_wrong_identity">此端口未以 Android shell 身份运行。请选择具备 shell 身份的 ADB 端口，或使用 Root 连接。</string>
+    <string name="connection_network_key_unavailable">无法读取本机 ADB 密钥。</string>
+    <string name="connection_network_start_failed">ADB 端口可以连接，但设备控制服务启动失败。请重试。</string>
+    <string name="onboarding_setup_device_network_ready">网络调试已连接</string>
     <string name="connection_method_root">Root</string>
     <string name="connection_method_root_desc">需要设备已获取 Root 权限</string>
     <string name="connection_method_connected">%1$s · 已连接</string>
@@ -133,7 +149,7 @@
     <string name="connection_switch_task_running">请等待当前任务结束后再切换连接。</string>
     <string name="connection_root_unavailable_title">Root 连接不可用</string>
     <string name="connection_root_unavailable_description">请检查 Root 授权并重新连接设备。</string>
-    <string name="onboarding_setup_device_desc">选择无线调试、Root 或 Shizuku 连接</string>
+    <string name="onboarding_setup_device_desc">选择无线调试、网络调试、Shizuku 或 Root</string>
     <string name="onboarding_setup_device_root_ready">Root 通道已连接</string>
     <string name="settings_ai_models">模型</string>
     <string name="settings_device_execution">执行</string>
@@ -565,7 +581,7 @@
     <string name="automation_next_preview">下次执行：%1$s（%2$s）</string>
     <string name="settings_repository_url" translatable="false">https://github.com/ybblab/Droidance</string>
     <string name="connection_unpaired_title">设备尚未连接</string>
-    <string name="connection_unpaired_description">请选择无线调试、Root 或 Shizuku，建立设备连接。</string>
+    <string name="connection_unpaired_description">请选择一种方式连接本机。</string>
     <string name="connection_pairing_required_title">需要重新配对</string>
     <string name="connection_pairing_required_description">原有配对授权已失效。请重新配对以恢复设备连接。</string>
     <string name="connection_wifi_title">Wi-Fi 未连接</string>

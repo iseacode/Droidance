@@ -27,7 +27,8 @@ class AirMdnsDiscovery(
     private val appScope: CoroutineScope,
     private val serviceType: String,
     private val onResolved: (host: String, port: Int) -> Unit,
-    private val onDiagnostic: (String) -> Unit = {}
+    private val onDiagnostic: (String) -> Unit = {},
+    private val localAnnouncementsOnly: Boolean = false
 ) {
     private val nsdManager: NsdManager
         get() = context.getSystemService(Context.NSD_SERVICE) as NsdManager
@@ -83,7 +84,7 @@ class AirMdnsDiscovery(
                     error.message.orEmpty().take(120)
             )
         }
-        startRawMdnsListener()
+        if (!localAnnouncementsOnly) startRawMdnsListener()
     }
 
     fun stop() {
@@ -127,8 +128,8 @@ class AirMdnsDiscovery(
                 }
 
                 override fun onServiceResolved(serviceInfo: NsdServiceInfo) {
-                    val host = serviceInfo.host?.hostAddress ?: LOCAL_ADB_HOST
-                    if (isLocalMdnsHost(host)) {
+                    val host = serviceInfo.host?.hostAddress ?: LOCAL_ADB_HOST.takeUnless { localAnnouncementsOnly }
+                    if (host != null && isLocalMdnsHost(host)) {
                         probeLocalEndpointWhenReady(serviceInfo.port)
                     } else {
                         onDiagnostic(

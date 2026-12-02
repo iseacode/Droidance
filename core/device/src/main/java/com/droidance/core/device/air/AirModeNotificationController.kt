@@ -315,11 +315,13 @@ class AirModeNotificationController @Inject constructor(
                 com.droidance.core.device.agent.device.DeviceConnectionMethod.ROOT -> R.string.runtime_root_channel_lost_title
                 com.droidance.core.device.agent.device.DeviceConnectionMethod.SHIZUKU -> R.string.runtime_shizuku_channel_lost_title
                 com.droidance.core.device.agent.device.DeviceConnectionMethod.WIRELESS -> R.string.runtime_air_channel_lost_title
+                com.droidance.core.device.agent.device.DeviceConnectionMethod.NETWORK -> R.string.runtime_network_channel_lost_title
             },
             when (method) {
                 com.droidance.core.device.agent.device.DeviceConnectionMethod.ROOT -> R.string.runtime_root_channel_lost_text
                 com.droidance.core.device.agent.device.DeviceConnectionMethod.SHIZUKU -> R.string.runtime_shizuku_channel_lost_text
                 com.droidance.core.device.agent.device.DeviceConnectionMethod.WIRELESS -> R.string.runtime_air_channel_lost_text
+                com.droidance.core.device.agent.device.DeviceConnectionMethod.NETWORK -> R.string.runtime_network_channel_lost_text
             }
         ).setAutoCancel(true)
             .setContentIntent(PendingIntent.getActivity(

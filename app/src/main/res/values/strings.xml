@@ -118,6 +118,22 @@
     <string name="connection_method_title">Connection method</string>
     <string name="connection_method_wireless">Wireless debugging</string>
     <string name="connection_method_wireless_desc">Pair using wireless debugging</string>
+    <string name="connection_method_network">Network debugging</string>
+    <string name="connection_method_network_desc">Use an existing ADB port on this device</string>
+    <string name="connection_network_port">ADB port</string>
+    <string name="connection_network_automatic">Automatic</string>
+    <string name="connection_network_saved_port">Last connected port: %1$d</string>
+    <string name="connection_network_find">Find and connect</string>
+    <string name="connection_network_connect">Connect</string>
+    <string name="connection_network_authorize">Authorize ADB</string>
+    <string name="connection_network_authorization_required">Port %1$d requires authorization. Tap Authorize ADB, then approve it in the Android prompt.</string>
+    <string name="connection_network_invalid_port">Enter a port from 1 to 65535.</string>
+    <string name="connection_network_unavailable_title">Network debugging disconnected</string>
+    <string name="connection_network_unavailable">Check that an ADB port is open on this device, then search again or enter the port number.</string>
+    <string name="connection_network_wrong_identity">This port does not run as Android shell. Use a shell-identity ADB port or choose Root.</string>
+    <string name="connection_network_key_unavailable">Could not load the local ADB key.</string>
+    <string name="connection_network_start_failed">The ADB port is reachable, but the device control service could not start. Try connecting again.</string>
+    <string name="onboarding_setup_device_network_ready">Network debugging connected</string>
     <string name="connection_method_root">Root</string>
     <string name="connection_method_root_desc">Requires a rooted device</string>
     <string name="connection_method_connected">%1$s · Connected</string>
@@ -133,7 +149,7 @@
     <string name="connection_switch_task_running">Wait for the current task to finish before switching connections.</string>
     <string name="connection_root_unavailable_title">Root connection unavailable</string>
     <string name="connection_root_unavailable_description">Check Root access and reconnect the device.</string>
-    <string name="onboarding_setup_device_desc">Choose wireless debugging, Root, or Shizuku</string>
+    <string name="onboarding_setup_device_desc">Choose Wireless debugging, Network debugging, Shizuku, or Root</string>
     <string name="onboarding_setup_device_root_ready">Root connection is ready</string>
     <string name="settings_ai_models">Models</string>
     <string name="settings_device_execution">Execution</string>
@@ -565,7 +581,7 @@
     <string name="automation_next_preview">Next run: %1$s (%2$s)</string>
     <string name="settings_repository_url" translatable="false">https://github.com/ybblab/Droidance</string>
     <string name="connection_unpaired_title">Device not connected</string>
-    <string name="connection_unpaired_description">Choose wireless debugging, Root, or Shizuku to connect this device.</string>
+    <string name="connection_unpaired_description">Choose a connection method to connect this device.</string>
     <string name="connection_pairing_required_title">Pairing required</string>
     <string name="connection_pairing_required_description">The previous pairing authorization is no longer valid. Pair again to restore the device connection.</string>
     <string name="connection_wifi_title">Wi-Fi not connected</string>

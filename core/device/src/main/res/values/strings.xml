@@ -37,6 +37,8 @@
     <string name="settings_air_adb_identity_response_missing">The wireless ADB shell identity response was invalid. Try again shortly.</string>
     <string name="settings_air_adb_connection_failed">The wireless ADB connection failed. Make sure Wireless debugging is still on.</string>
     <string name="settings_air_adb_endpoint_not_found">No wireless ADB endpoint was found. Make sure Wireless debugging is on.</string>
+    <string name="runtime_network_channel_lost_title">Network debugging disconnected</string>
+    <string name="runtime_network_channel_lost_text">Check the ADB port on this device, then reconnect in Droidance.</string>
     <string name="runtime_air_channel_lost_title">Standard control channel disconnected</string>
     <string name="runtime_air_channel_lost_text">Open Droidance to check the connection, and enable Wi-Fi and wireless debugging. Pair again if authorization has expired.</string>
     <string name="runtime_root_channel_lost_title">Root control channel disconnected</string>
