@@ -8,6 +8,8 @@ Record a notable change in `Unreleased` within the same pull request that implem
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-02
+
 ### Fixed
 
 - Keep running tasks alive when Android rejects a framework content observer in the background device process.
