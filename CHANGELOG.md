@@ -8,10 +8,12 @@ Record a notable change in `Unreleased` within the same pull request that implem
 
 ## [Unreleased]
 
-### Added
+## [0.4.0] - 2026-12-02
 
-- Enter wireless debugging codes in a split screen or floating window, or through a Quick Settings tile.
-- Connect through an existing local ADB port using Network debugging, with automatic discovery and manual port entry.
+- Connect through an existing local ADB port using automatic discovery or manual port entry.
+- Enter wireless debugging codes in split screen, a floating window, or from a Quick Settings tile.
+- Use native Gemini and Anthropic Messages APIs, with thinking controls and adaptive reasoning on supported models.
+- Improve screen observation and fix message handling while a task is starting.
 
 ## [0.3.2] - 2026-11-24
 
@@ -200,7 +202,8 @@ Known issue: Text replacement can intermittently retain previous text when editi
 
 First public release.
 
-[Unreleased]: https://github.com/YbbLab/Droidance/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/YbbLab/Droidance/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/YbbLab/Droidance/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/YbbLab/Droidance/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/YbbLab/Droidance/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/YbbLab/Droidance/compare/v0.2.3...v0.3.0
