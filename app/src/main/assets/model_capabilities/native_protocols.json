@@ -1,20 +1,13 @@
 {
-  "verified_on": "2026-12-01",
-  "note": "Data-driven native protocol capabilities. Models not matched here remain on standard screen_act and generateContent/chat paths without sending unsupported tool or thinking fields.",
+  "verified_on": "2026-12-02",
+  "note": "Data-driven native protocol capabilities. General models keep Droidance's batched screen_act contract so visit/collect/drag and adaptive reasoning hints remain available; only dedicated computer-use models enable built-in computer tools.",
   "openai_computer_use": [
     {
       "hosts": [
         "api.openai.com"
       ],
       "ids": [
-        "computer-use-preview",
-        "gpt-5.4",
-        "gpt-5.5",
-        "gpt-5.6-luna",
-        "gpt-6-astra",
-        "gpt-6-luna",
-        "gpt-6.1-sol",
-        "gpt-6.1-terra"
+        "computer-use-preview"
       ]
     }
   ],
@@ -26,17 +19,7 @@
       ]
     }
   ],
-  "gemini_computer_use": [
-    {
-      "prefixes": [
-        "gemini-3.5-flash",
-        "gemini-3.6-flash",
-        "gemini-3.7-flash",
-        "gemini-3.8-flash",
-        "gemini-4-"
-      ]
-    }
-  ],
+  "gemini_computer_use": [],
   "gemini_thinking_level": [
     {
       "prefixes": [
